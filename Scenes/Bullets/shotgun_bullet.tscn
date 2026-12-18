@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cywl3hci0078h"]
+
+[ext_resource type="PackedScene" uid="uid://ddsxobo4nxud2" path="res://Scenes/Bullets/base_bullet.tscn" id="1_fk6nk"]
+[ext_resource type="Script" uid="uid://08yhh8jl7os0" path="res://Scripts/shotgun_bullet.gd" id="2_q4sgu"]
+
+[node name="ShotgunBullet" instance=ExtResource("1_fk6nk")]
+script = ExtResource("2_q4sgu")
+damage = 1.0
+
+[node name="Sprite2D" parent="." index="2"]
+scale = Vector2(0.2, 0.2)

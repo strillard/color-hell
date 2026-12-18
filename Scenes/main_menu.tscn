@@ -1,0 +1,233 @@
+[gd_scene load_steps=21 format=3 uid="uid://kerk2a6ht3ny"]
+
+[ext_resource type="Script" uid="uid://4b6padhylnlo" path="res://Scripts/main_menu.gd" id="1_28flt"]
+[ext_resource type="FontFile" uid="uid://ldgcyrgq0vyg" path="res://Assets/Undead Pixel 8.ttf" id="2_48xlc"]
+[ext_resource type="PackedScene" uid="uid://3jfsgap434qh" path="res://Scenes/player.tscn" id="2_ce3w2"]
+[ext_resource type="Script" uid="uid://cx66klgi7rouv" path="res://Scripts/ui_main_menu.gd" id="3_n45e2"]
+[ext_resource type="Texture2D" uid="uid://bd1ndi4fkp0lm" path="res://Assets/W.png" id="9_5egv6"]
+[ext_resource type="Texture2D" uid="uid://cwv17xh1fksoe" path="res://Assets/J.png" id="9_t1dhk"]
+[ext_resource type="Texture2D" uid="uid://dko1hhvia5hho" path="res://Assets/L.png" id="10_5egv6"]
+[ext_resource type="Texture2D" uid="uid://4yrwxtrv0hco" path="res://Assets/S.png" id="10_vtepg"]
+[ext_resource type="Texture2D" uid="uid://ihfdyy4ebcm6" path="res://Assets/A.png" id="11_8dnnj"]
+[ext_resource type="Texture2D" uid="uid://ce0ggfgmr2ph0" path="res://Assets/M.png" id="11_vtepg"]
+[ext_resource type="Texture2D" uid="uid://1vvwb7kw02tq" path="res://Assets/K.png" id="12_8dnnj"]
+[ext_resource type="Texture2D" uid="uid://jijyvau51wie" path="res://Assets/D.png" id="12_m3bi6"]
+[ext_resource type="Texture2D" uid="uid://dbxa5ydqi33fm" path="res://Assets/xp.png" id="13_5egv6"]
+
+[sub_resource type="Curve" id="Curve_5egv6"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.15161291, 1), 0.0, 0.0, 0, 0, Vector2(0.8419355, 0.9916986), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_5egv6"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(1, 0.2, 0.2, 1, 0.2, 0.4, 1, 1, 1, 1, 0.2, 1, 0.2, 1, 0.4, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_t1dhk"]
+font = ExtResource("2_48xlc")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t1dhk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5egv6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1ehe0"]
+resource_local_to_scene = true
+font = ExtResource("2_48xlc")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_yhxw7"]
+font = ExtResource("2_48xlc")
+font_size = 70
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_28flt")
+
+[node name="Player" parent="." instance=ExtResource("2_ce3w2")]
+visible = false
+position = Vector2(612, 247.99998)
+scale = Vector2(3.5, 3.5)
+
+[node name="XpParticles" type="CPUParticles2D" parent="."]
+position = Vector2(659, 359)
+texture = ExtResource("13_5egv6")
+lifetime = 3.0
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(600, 350)
+gravity = Vector2(0, 0)
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+scale_amount_min = 0.9
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_5egv6")
+color_initial_ramp = SubResource("Gradient_5egv6")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1293.0
+offset_bottom = 723.0
+script = ExtResource("3_n45e2")
+
+[node name="TryLabel" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 850.0
+offset_top = 671.0
+offset_right = 948.0
+offset_bottom = 687.0
+text = "<-- Try it !"
+label_settings = SubResource("LabelSettings_t1dhk")
+
+[node name="PlayButton" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -33.0
+offset_right = 68.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_bottom = NodePath("../QuitButton")
+theme_type_variation = &"FlatButton"
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t1dhk")
+text = "Play
+"
+
+[node name="QuitButton" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = 65.0
+offset_right = 68.0
+offset_bottom = 131.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../PlayButton")
+theme_type_variation = &"FlatButton"
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5egv6")
+text = "Quit
+"
+
+[node name="ChangeColor" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -335.5
+offset_top = -62.0
+offset_right = 219.5
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+text = "Change Color :   /  /  /"
+label_settings = SubResource("LabelSettings_1ehe0")
+horizontal_alignment = 1
+
+[node name="J" type="Sprite2D" parent="Control/ChangeColor"]
+position = Vector2(341, 13)
+scale = Vector2(2, 2)
+texture = ExtResource("9_t1dhk")
+
+[node name="L" type="Sprite2D" parent="Control/ChangeColor"]
+position = Vector2(451, 13)
+scale = Vector2(2, 2)
+texture = ExtResource("10_5egv6")
+
+[node name="M" type="Sprite2D" parent="Control/ChangeColor"]
+position = Vector2(505, 13)
+scale = Vector2(2, 2)
+texture = ExtResource("11_vtepg")
+
+[node name="K" type="Sprite2D" parent="Control/ChangeColor"]
+position = Vector2(399, 13)
+scale = Vector2(2, 2)
+texture = ExtResource("12_8dnnj")
+
+[node name="Move2" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -153.5
+offset_top = -150.0
+offset_right = 221.5
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+text = "Select : Enter / Space"
+label_settings = SubResource("LabelSettings_1ehe0")
+horizontal_alignment = 1
+
+[node name="Move" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -164.5
+offset_top = -105.0
+offset_right = 185.5
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+text = "Move :   /  /  /"
+label_settings = SubResource("LabelSettings_1ehe0")
+horizontal_alignment = 1
+
+[node name="ArrowUp" type="Sprite2D" parent="Control/Move"]
+position = Vector2(170, 13)
+scale = Vector2(2, 2)
+texture = ExtResource("9_5egv6")
+
+[node name="ArrowRight" type="Sprite2D" parent="Control/Move"]
+position = Vector2(281, 13)
+scale = Vector2(2, 2.026)
+texture = ExtResource("10_vtepg")
+
+[node name="ArrowDown" type="Sprite2D" parent="Control/Move"]
+position = Vector2(228, 13)
+scale = Vector2(2, 2)
+texture = ExtResource("11_8dnnj")
+
+[node name="ArrowLeft" type="Sprite2D" parent="Control/Move"]
+position = Vector2(335, 13)
+scale = Vector2(2, 2)
+texture = ExtResource("12_m3bi6")
+
+[node name="Title" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -201.0
+offset_top = 89.0
+offset_right = 201.0
+offset_bottom = 160.0
+grow_horizontal = 2
+text = "Color Hell"
+label_settings = SubResource("LabelSettings_yhxw7")
+
+[connection signal="player_color_changed" from="Player" to="." method="_on_player_player_color_changed"]
+[connection signal="player_color_changed" from="Player" to="Control" method="_on_player_player_color_changed"]
+[connection signal="pressed" from="Control/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Control/QuitButton" to="." method="_on_quit_button_pressed"]

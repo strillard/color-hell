@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3 uid="uid://3jfsgap434qh"]
+
+[ext_resource type="Script" uid="uid://dxb70rr1g0elu" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://bws05kwtsj8sl" path="res://Scripts/node_pool.gd" id="2_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://ddsxobo4nxud2" path="res://Scenes/Bullets/base_bullet.tscn" id="3_6t5aa"]
+[ext_resource type="PackedScene" uid="uid://cywl3hci0078h" path="res://Scenes/Bullets/shotgun_bullet.tscn" id="4_fkybt"]
+[ext_resource type="Texture2D" uid="uid://bqbho3kcxpfiv" path="res://Assets/Spritesheet.png" id="4_vgqql"]
+[ext_resource type="PackedScene" uid="uid://csoxluk2rjyun" path="res://Scenes/Bullets/smg_bullet.tscn" id="4_x3wgy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_f60y1"]
+size = Vector3(15, 15, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f60y1"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vgqql"]
+radius = 150.0
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+motion_mode = 1
+script = ExtResource("1_v0iea")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("BoxMesh_f60y1")
+
+[node name="Marker" type="Marker2D" parent="."]
+
+[node name="PlayerBulletPool" type="Node" parent="."]
+script = ExtResource("2_cvnsp")
+node_scene = ExtResource("3_6t5aa")
+
+[node name="PlayerSmgBulletPool" type="Node" parent="."]
+script = ExtResource("2_cvnsp")
+node_scene = ExtResource("4_x3wgy")
+
+[node name="PlayerShotgunBulletPool" type="Node" parent="."]
+script = ExtResource("2_cvnsp")
+node_scene = ExtResource("4_fkybt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("4_vgqql")
+region_enabled = true
+region_rect = Rect2(1444, 710, 27, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_f60y1")
+
+[node name="ShootRange" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape" type="CollisionShape2D" parent="ShootRange"]
+shape = SubResource("CircleShape2D_vgqql")

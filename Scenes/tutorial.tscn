@@ -1,0 +1,221 @@
+[gd_scene load_steps=30 format=3 uid="uid://ci111a7eog1j5"]
+
+[ext_resource type="PackedScene" uid="uid://sgnknfgyrvv" path="res://Scenes/Enemies/circle_enemy.tscn" id="1_omtrn"]
+[ext_resource type="Script" uid="uid://ckn44bwqwlisa" path="res://Scripts/tutorial.gd" id="1_p1f1o"]
+[ext_resource type="PackedScene" uid="uid://3jfsgap434qh" path="res://Scenes/player.tscn" id="2_i6t4g"]
+[ext_resource type="Script" uid="uid://ddnfrlv13f2l7" path="res://Scripts/player_tutorial.gd" id="3_i6t4g"]
+[ext_resource type="Texture2D" uid="uid://t2b4yh038o6v" path="res://Assets/Pistol.png" id="3_lexqi"]
+[ext_resource type="FontFile" uid="uid://ldgcyrgq0vyg" path="res://Assets/Undead Pixel 8.ttf" id="3_p8jf4"]
+[ext_resource type="Texture2D" uid="uid://da33sdjc81ocs" path="res://Assets/Shotgun.png" id="4_pkgwa"]
+[ext_resource type="Script" uid="uid://brpak103i4qa8" path="res://Scripts/camera.gd" id="5_p8jf4"]
+[ext_resource type="Texture2D" uid="uid://boxyv0xa74onj" path="res://Assets/Smg.png" id="5_radxo"]
+[ext_resource type="Texture2D" uid="uid://b8efiephiksxj" path="res://Assets/Sniper.png" id="6_1cu4j"]
+[ext_resource type="Texture2D" uid="uid://bc8t0q1h331dv" path="res://Assets/Ammo_Pistol.png" id="7_djl3p"]
+[ext_resource type="PackedScene" uid="uid://lvsdvylyl2fp" path="res://Scenes/PowerUps/paint_bucket_powerup.tscn" id="7_h2ono"]
+[ext_resource type="PackedScene" uid="uid://y2xx67clx2sf" path="res://Scenes/PowerUps/healing_powerup.tscn" id="7_ys4pu"]
+[ext_resource type="Texture2D" uid="uid://bbr6ukb2dcasc" path="res://Assets/Ammo_Shotgun.png" id="8_73805"]
+[ext_resource type="Texture2D" uid="uid://e6f5gigcdc3r" path="res://Assets/Ammo_Smg.png" id="9_lh8ri"]
+[ext_resource type="Texture2D" uid="uid://b6nik3m3uq2xl" path="res://Assets/Ammo_Sniper.png" id="10_a2i7a"]
+[ext_resource type="Texture2D" uid="uid://bnpwawi7lypkg" path="res://Assets/Movement_Speed.png" id="11_0upaw"]
+[ext_resource type="Texture2D" uid="uid://c83ssdngpcxud" path="res://Assets/Heart.png" id="12_1l0bo"]
+[ext_resource type="Texture2D" uid="uid://dbvvob2m8skb7" path="res://Assets/Crosshair.png" id="13_q25lh"]
+[ext_resource type="Texture2D" uid="uid://6xt4vfl8pe6u" path="res://Assets/Fist.png" id="14_nsxev"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhbxl"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_p1f1o"]
+font = ExtResource("3_p8jf4")
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_b5uxt"]
+font = ExtResource("3_p8jf4")
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_mi3ry"]
+font = ExtResource("3_p8jf4")
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_lexqi"]
+font = ExtResource("3_p8jf4")
+font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lexqi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_radxo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1cu4j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pkgwa"]
+
+[node name="Tutorial" type="Node2D"]
+position = Vector2(0, -18)
+script = ExtResource("1_p1f1o")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = -203.0
+offset_top = -61.0
+offset_right = -76.0
+offset_bottom = 39.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dhbxl")
+
+[node name="CircleEnemy" parent="Panel" groups=["Enemy"] instance=ExtResource("1_omtrn")]
+position = Vector2(101, 51)
+motion_mode = 0
+max_health = 100000.0
+max_speed = 0.0
+
+[node name="Camera2D" type="Camera2D" parent="Panel"]
+position = Vector2(203, 61)
+zoom = Vector2(3, 3)
+script = ExtResource("5_p8jf4")
+
+[node name="Player" parent="Panel" instance=ExtResource("2_i6t4g")]
+position = Vector2(30, 51)
+rotation = -1.5707964
+script = ExtResource("3_i6t4g")
+
+[node name="Panel2" type="Panel" parent="."]
+offset_left = -63.0
+offset_top = -61.0
+offset_right = 64.0
+offset_bottom = 39.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dhbxl")
+
+[node name="Panel3" type="Panel" parent="."]
+offset_left = 77.0
+offset_top = -61.0
+offset_right = 204.0
+offset_bottom = 39.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dhbxl")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -188.0
+offset_top = 42.0
+offset_right = -88.0
+offset_bottom = 91.0
+text = "Take the same color as the ennemy to do more damage"
+label_settings = SubResource("LabelSettings_p1f1o")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="."]
+offset_left = -50.0
+offset_top = 50.0
+offset_right = 49.0
+offset_bottom = 80.0
+text = "Take the same color as the powerup to activate it"
+label_settings = SubResource("LabelSettings_b5uxt")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 93.0
+offset_top = 50.0
+offset_right = 198.0
+offset_bottom = 73.0
+text = "Pick an upgrade after each level"
+label_settings = SubResource("LabelSettings_mi3ry")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Label4" type="Label" parent="."]
+offset_left = -108.0
+offset_top = -108.0
+offset_right = 108.0
+offset_bottom = -76.0
+text = "How to play"
+label_settings = SubResource("LabelSettings_lexqi")
+
+[node name="ContinueButton" type="Button" parent="."]
+offset_left = -57.0
+offset_top = 87.0
+offset_right = 58.0
+offset_bottom = 118.0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("3_p8jf4")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lexqi")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_radxo")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1cu4j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pkgwa")
+text = "PRESS SPACE TO CONTINUE
+"
+
+[node name="PowerupsGrid" type="GridContainer" parent="."]
+offset_left = 102.0
+offset_top = -40.0
+offset_right = 178.0
+offset_bottom = 16.0
+columns = 4
+
+[node name="TextureRect2" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("3_lexqi")
+
+[node name="TextureRect" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("4_pkgwa")
+
+[node name="TextureRect7" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("5_radxo")
+
+[node name="TextureRect6" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("6_1cu4j")
+
+[node name="TextureRect5" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("7_djl3p")
+
+[node name="TextureRect4" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("8_73805")
+
+[node name="TextureRect8" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("9_lh8ri")
+
+[node name="TextureRect9" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("10_a2i7a")
+
+[node name="TextureRect3" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("11_0upaw")
+
+[node name="TextureRect12" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("12_1l0bo")
+
+[node name="TextureRect11" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("13_q25lh")
+
+[node name="TextureRect10" type="TextureRect" parent="PowerupsGrid"]
+layout_mode = 2
+texture = ExtResource("14_nsxev")
+
+[node name="ChangeColorTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="BasePowerup" parent="." groups=["Powerup"] instance=ExtResource("7_h2ono")]
+position = Vector2(-26, -10)
+
+[node name="HealingPowerup" parent="." groups=["Powerup"] instance=ExtResource("7_ys4pu")]
+position = Vector2(26, -10)
+
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="timeout" from="ChangeColorTimer" to="." method="_on_change_color_timer_timeout"]

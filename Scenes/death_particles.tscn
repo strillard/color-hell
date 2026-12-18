@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7t60ib73oi3t"]
+
+[sub_resource type="Curve" id="Curve_dlw5w"]
+_data = [Vector2(0.0032258108, 0.9833972), 0.0, 0.0, 0, 0, Vector2(1, 0.30268198), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_bgjd5"]
+offsets = PackedFloat32Array(0.43214285, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="DeathParticles" type="CPUParticles2D"]
+emitting = false
+amount = 20
+lifetime = 0.4
+one_shot = true
+speed_scale = 0.9
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 50.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_dlw5w")
+color_ramp = SubResource("Gradient_bgjd5")

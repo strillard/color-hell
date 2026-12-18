@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3 uid="uid://je1kjxx6rx1v"]
+
+[ext_resource type="Script" uid="uid://bnfdco5ivs67x" path="res://Scripts/upgrade_menu.gd" id="1_ltp0x"]
+[ext_resource type="FontFile" uid="uid://ldgcyrgq0vyg" path="res://Assets/Undead Pixel 8.ttf" id="2_11363"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11363"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_6gn5s"]
+font = ExtResource("2_11363")
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_11363"]
+font = ExtResource("2_11363")
+font_size = 8
+
+[node name="Control" type="Button"]
+process_mode = 3
+offset_left = -97.0
+offset_top = -59.08
+offset_right = 159.0
+offset_bottom = -5.080002
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/focus = SubResource("StyleBoxFlat_11363")
+text = "
+
+"
+clip_text = true
+script = ExtResource("1_ltp0x")
+
+[node name="UpgradeDescription" type="Label" parent="."]
+layout_mode = 1
+offset_left = 54.0
+offset_top = 31.080002
+offset_right = 149.0
+offset_bottom = 39.08
+text = "Description de l'effet"
+label_settings = SubResource("LabelSettings_6gn5s")
+
+[node name="UpgradeName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 14.080002
+offset_right = 134.0
+offset_bottom = 37.08
+text = "Nom de l'effet"
+label_settings = SubResource("LabelSettings_11363")
+
+[node name="UpgradeIcon" type="Sprite2D" parent="."]
+position = Vector2(27, 26.080002)
+scale = Vector2(2, 2)
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

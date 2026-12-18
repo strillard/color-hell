@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ddsxobo4nxud2"]
+
+[ext_resource type="Script" uid="uid://f43y28n5vskg" path="res://Scripts/base_bullet.gd" id="1_kd1mq"]
+[ext_resource type="Texture2D" uid="uid://c2gpobqrrb1lb" path="res://Assets/circle_sprite.png" id="2_yj0dc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w2qld"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yj0dc"]
+radius = 100.0
+
+[node name="BaseBullet" type="Area2D" unique_id=1125766515]
+script = ExtResource("1_kd1mq")
+owner_group = "Player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1577907146]
+shape = SubResource("CircleShape2D_w2qld")
+
+[node name="DestroyTimer" type="Timer" parent="." unique_id=1622026128]
+wait_time = 3.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2049799916]
+z_index = -1
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_yj0dc")
+
+[node name="BounceRange" type="Area2D" parent="." unique_id=648654667]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BounceRange" unique_id=1613219383]
+shape = SubResource("CircleShape2D_yj0dc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="timeout" from="DestroyTimer" to="." method="_on_destroy_timer_timeout"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://y2xx67clx2sf"]
+
+[ext_resource type="PackedScene" uid="uid://coxgip45lhryq" path="res://Scenes/PowerUps/base_powerup.tscn" id="1_idoni"]
+[ext_resource type="Script" uid="uid://cqdc66m0lqq42" path="res://Scripts/PowerUps/healing_powerup.gd" id="2_1dfw5"]
+[ext_resource type="Texture2D" uid="uid://crrr1xmi4eux7" path="res://Assets/Medkit.png" id="3_idoni"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78wf8"]
+size = Vector2(14, 13)
+
+[node name="HealingPowerup" instance=ExtResource("1_idoni")]
+script = ExtResource("2_1dfw5")
+healing = 20
+damage_multiplier_wrong_color = 0.5
+
+[node name="Sprite" parent="." index="0"]
+texture = ExtResource("3_idoni")
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_78wf8")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
